@@ -1,50 +1,74 @@
-# Welcome to your Expo app 👋
+# 💱 Currency Converter Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Application mobile de conversion de devises en temps réel, construite avec **React Native** et **Expo**.
 
-## Get started
+## ✨ Fonctionnalités
 
-1. Install dependencies
+- Conversion entre 170+ devises dont le **MGA (Ariary malgache)** 🇲🇬
+- Taux de change officiels mis à jour quotidiennement
+- Interface dark mode
+- Swap rapide entre les deux devises
+- Accessible (labels, live regions)
 
-   ```bash
-   npm install
-   ```
+## 🛠️ Stack
 
-2. Start the app
+- [Expo](https://expo.dev) + Expo Router
+- React Native
+- [@react-native-picker/picker](https://github.com/react-native-picker/picker)
+- [exchangerate-api.com](https://www.exchangerate-api.com) (API taux de change)
 
-   ```bash
-   npx expo start
-   ```
+## 🚀 Démarrage
 
-In the output, you'll find options to open the app in a
+### Prérequis
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Node.js 20+
+- pnpm
+- Expo Go sur ton téléphone ([iOS](https://apps.apple.com/app/expo-go/id982107779) / [Android](https://play.google.com/store/apps/details?id=host.exp.exponent))
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+### Installation
 ```bash
-npm run reset-project
+pnpm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Configuration
+```bash
+cp .env.example .env
+```
 
-## Learn more
+Édite `.env` et ajoute ta clé API gratuite depuis [exchangerate-api.com](https://www.exchangerate-api.com) :
+```
+EXPO_PUBLIC_API_KEY=ta_cle_ici
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### Lancer l'app
+```bash
+pnpm start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Scanne le QR code avec **Expo Go** sur ton téléphone.
 
-## Join the community
+## 📁 Structure
+```
+currency-converter-mobile/
+├── app/
+│   ├── (tabs)/
+│   │   ├── _layout.tsx     ← layout onglets
+│   │   └── index.tsx       ← page principale
+│   └── _layout.tsx         ← layout racine
+├── components/
+│   └── CurrencyConverter.js
+├── hooks/
+│   └── useExchangeRates.js
+├── .env.example
+├── .npmrc
+└── package.json
+```
 
-Join our community of developers creating universal apps.
+## 🔑 Clé API
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+La clé est stockée dans `.env` (jamais commitée sur Git).  
+Plan gratuit = **1 500 requêtes/mois**, largement suffisant.
+
+## 📄 Licence
+
+MIT
